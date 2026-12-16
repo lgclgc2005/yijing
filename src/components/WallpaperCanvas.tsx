@@ -5,7 +5,7 @@ import { renderWallpaperToCanvas } from '../data/wallpaperArt';
 const REAL_WALLPAPER_ASSETS: Record<string, { standard: string; vertical?: string; thumb?: string }> = {
   wp_01: {
     standard: '/assets/game/wp_01_cloud.jpg',
-    vertical: '/assets/game/wp_01_vertical.jpg',
+    vertical: '/assets/game/wp_01_mobile.jpg',
   },
   wp_02: {
     standard: '/assets/game/wp_02_tabby.jpg',
@@ -35,7 +35,7 @@ export function getRealWallpaperSrc(
 ): string | null {
   const entry = REAL_WALLPAPER_ASSETS[wallpaperId];
   if (!entry) return null;
-  if (variant === 'vertical' && entry.vertical) return entry.vertical;
+  if (variant === 'vertical') return entry.vertical ?? null;
   if (variant === 'thumb' && entry.thumb) return entry.thumb;
   return entry.standard;
 }
