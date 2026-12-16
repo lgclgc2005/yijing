@@ -1,0 +1,347 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg-primary: #10111C;
+  --color-bg-secondary: #191B2B;
+  --color-bg-card: #24263A;
+  --color-accent-purple: #9B7BFF;
+  --color-accent-gold: #F2C66D;
+  --color-accent-cyan: #5ED9D1;
+  --color-text-primary: #FFFFFF;
+  --color-text-secondary: #A6A8BC;
+  --color-text-disabled: #55586D;
+  --color-feedback-error: #F07883;
+  --color-feedback-success: #65D9A1;
+
+  --font-display: "Noto Serif SC", "Cinzel", Georgia, serif;
+  --font-latin: "Cinzel", Georgia, serif;
+  --font-sans: "Noto Sans SC", -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  color-scheme: dark;
+  --bg-primary: #10111C;
+  --bg-secondary: #191B2B;
+  --bg-card: #24263A;
+  --accent-purple: #9B7BFF;
+  --accent-gold: #F2C66D;
+  --accent-cyan: #5ED9D1;
+  --text-primary: #FFFFFF;
+  --text-secondary: #A6A8BC;
+  --text-disabled: #55586D;
+  --feedback-error: #F07883;
+  --feedback-success: #65D9A1;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  background-color: #090A14;
+  color: #FFFFFF;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-latin {
+  font-family: var(--font-latin);
+}
+
+.font-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Portrait game stage deep twilight-nebula backdrop matching the 19 mockups */
+.realm-stage-bg {
+  background:
+    radial-gradient(ellipse 85% 38% at 50% 6%, rgba(128, 92, 232, 0.28) 0%, transparent 66%),
+    radial-gradient(ellipse 70% 35% at 88% 22%, rgba(96, 152, 236, 0.14) 0%, transparent 62%),
+    radial-gradient(ellipse 80% 42% at 15% 55%, rgba(124, 80, 212, 0.16) 0%, transparent 65%),
+    radial-gradient(ellipse 90% 34% at 50% 96%, rgba(164, 118, 255, 0.14) 0%, transparent 65%),
+    linear-gradient(180deg, #0D0F22 0%, #151733 38%, #1A1B38 68%, #101124 100%);
+}
+
+/* Celestial glass surfaces */
+.realm-glass {
+  background: linear-gradient(180deg, rgba(44, 43, 74, 0.72) 0%, rgba(25, 26, 48, 0.84) 100%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(196, 174, 240, 0.24);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 245, 220, 0.14),
+    inset 0 -1px 0 rgba(155, 123, 255, 0.12),
+    0 10px 28px rgba(6, 7, 18, 0.5);
+}
+
+.realm-glass-gold {
+  background: linear-gradient(180deg, rgba(64, 54, 72, 0.78) 0%, rgba(30, 27, 46, 0.90) 100%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(242, 198, 109, 0.55);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 243, 200, 0.34),
+    0 0 22px rgba(242, 198, 109, 0.16),
+    0 12px 30px rgba(6, 7, 18, 0.55);
+}
+
+.realm-gold-text {
+  background: linear-gradient(180deg, #FFF9E2 0%, #F7D382 52%, #C9913B 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 6px rgba(242, 198, 109, 0.32));
+}
+
+.realm-purple-text {
+  background: linear-gradient(180deg, #FFFFFF 0%, #EAE0FF 52%, #C5AEFF 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 8px rgba(155, 123, 255, 0.38));
+}
+
+.realm-gold-purple-text {
+  background: linear-gradient(180deg, #FFF7DC 0%, #F3CA7A 48%, #B89BFF 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 3px 10px rgba(155, 123, 255, 0.35));
+}
+
+/* Ornate game option bar */
+.quiz-option-bar {
+  background: linear-gradient(180deg, rgba(52, 48, 86, 0.72) 0%, rgba(33, 31, 60, 0.86) 100%);
+  border: 1px solid rgba(182, 165, 232, 0.32);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    inset 0 0 16px rgba(130, 96, 224, 0.12),
+    0 6px 18px rgba(6, 7, 18, 0.38);
+}
+
+.quiz-option-bar:hover {
+  border-color: rgba(242, 198, 109, 0.6);
+  background: linear-gradient(180deg, rgba(68, 58, 112, 0.82) 0%, rgba(42, 37, 78, 0.92) 100%);
+}
+
+/* Luminous cyan-violet-gold progress bar */
+.realm-progress-fill {
+  background: linear-gradient(90deg, #7C56F2 0%, #A986FF 58%, #7EE7E1 100%);
+  box-shadow: 0 0 12px rgba(130, 100, 255, 0.6);
+}
+
+.realm-progress-gold {
+  background: linear-gradient(90deg, #C78C36 0%, #F5CE78 65%, #FFF2C2 100%);
+  box-shadow: 0 0 10px rgba(242, 198, 109, 0.55);
+}
+
+/* Primary game button shimmer */
+@keyframes shimmer-sweep {
+  0% {
+    transform: translateX(-150%) skewX(-22deg);
+  }
+  42%,
+  100% {
+    transform: translateX(260%) skewX(-22deg);
+  }
+}
+
+.btn-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 38%;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 250, 230, 0.34) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  animation: shimmer-sweep 3.4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* Motion primitives */
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in-scale {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes float-gentle {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes ssr-breathe {
+  0%,
+  100% {
+    box-shadow: 0 0 14px rgba(242, 198, 109, 0.32), inset 0 0 8px rgba(242, 198, 109, 0.16);
+  }
+  50% {
+    box-shadow: 0 0 26px rgba(242, 198, 109, 0.62), inset 0 0 14px rgba(242, 198, 109, 0.28);
+  }
+}
+
+@keyframes shake-x {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-7px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(3px); }
+}
+
+@keyframes pulse-urgent {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+}
+
+@keyframes blur-to-sharp {
+  0% { filter: blur(18px) brightness(0.72); transform: scale(1.05); opacity: 0.35; }
+  100% { filter: blur(0px) brightness(1); transform: scale(1); opacity: 1; }
+}
+
+@keyframes blur-hide {
+  0% { filter: blur(0px) brightness(1); transform: scale(1); opacity: 1; }
+  100% { filter: blur(26px) brightness(0.35); transform: scale(1.07); opacity: 0; }
+}
+
+@keyframes badge-flip {
+  0% { transform: perspective(600px) rotateY(90deg) scale(0.7); opacity: 0; }
+  60% { transform: perspective(600px) rotateY(-12deg) scale(1.06); opacity: 1; }
+  100% { transform: perspective(600px) rotateY(0deg) scale(1); opacity: 1; }
+}
+
+@keyframes slide-in-left {
+  from { opacity: 0; transform: translateX(-30px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slide-in-right {
+  from { opacity: 0; transform: translateX(30px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.anim-fade-up {
+  animation: fade-in-up 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.anim-fade-scale {
+  animation: fade-in-scale 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.anim-float {
+  animation: float-gentle 4.2s ease-in-out infinite;
+}
+
+.anim-spin-slow {
+  animation: spin-slow 48s linear infinite;
+}
+
+.anim-ssr-glow {
+  animation: ssr-breathe 3s ease-in-out infinite;
+}
+
+.anim-shake {
+  animation: shake-x 0.36s ease-in-out both;
+}
+
+.anim-urgent {
+  animation: pulse-urgent 0.7s ease-in-out infinite;
+}
+
+.anim-blur-reveal {
+  animation: blur-to-sharp 0.75s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.anim-blur-hide {
+  animation: blur-hide 0.45s cubic-bezier(0.4, 0, 1, 1) forwards;
+}
+
+.anim-badge-flip {
+  animation: badge-flip 0.75s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.anim-slide-left {
+  animation: slide-in-left 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.anim-slide-right {
+  animation: slide-in-right 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Reduced motion mode */
+.reduced-motion *,
+.reduced-motion *::before,
+.reduced-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-float,
+  .anim-spin-slow,
+  .anim-ssr-glow,
+  .btn-shimmer::after {
+    animation: none !important;
+  }
+}
+
+/* Subtle dark scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(16, 17, 28, 0.25);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(155, 123, 255, 0.32);
+  border-radius: 9999px;
+}
+
+.pb-safe {
+  padding-bottom: max(0.35rem, env(safe-area-inset-bottom));
+}

@@ -1,0 +1,6 @@
+{
+  "name": "忆境 MEMORY REALM",
+  "description": "记住每一个细节，收藏每一片美好。视觉记忆挑战、高清壁纸收藏与好友竞技休闲游戏。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
